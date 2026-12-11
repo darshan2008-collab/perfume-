@@ -73,7 +73,7 @@ const CarouselBottle: React.FC<CarouselBottleProps> = ({
 
   return (
     <group ref={groupRef}>
-      <ProceduralBottle fragrance={fragrance} />
+      <ProceduralBottle key={fragrance.id} fragrance={fragrance} />
     </group>
   );
 };
@@ -177,7 +177,7 @@ const TravelingHeroBottle: React.FC = () => {
 
   return (
     <group ref={groupRef}>
-      <ProceduralBottle fragrance={fragrance} />
+      <ProceduralBottle key={fragrance.id} fragrance={fragrance} />
     </group>
   );
 };
