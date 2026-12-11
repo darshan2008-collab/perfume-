@@ -1,26 +1,93 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --cream: #eee4da;
+  --ink: #2b1416;
+  --oxblood: #6e1a1e;
+  --accent-red: #b3261e;
+  --gold: #c9a04e;
+  --bg-mood: #eee4da;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-cream: var(--cream);
+  --color-ink: var(--ink);
+  --color-oxblood: var(--oxblood);
+  --color-accent: var(--accent-red);
+  --color-gold: var(--gold);
+  --font-serif: var(--font-fraunces), Georgia, serif;
+  --font-sans: var(--font-manrope), system-ui, sans-serif;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html,
+body {
+  background-color: var(--bg-mood);
+  color: var(--ink);
+  font-family: var(--font-manrope), system-ui, sans-serif;
+  transition: background-color 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.font-display {
+  font-family: var(--font-fraunces), Georgia, serif;
+}
+
+.font-ui {
+  font-family: var(--font-manrope), system-ui, sans-serif;
+}
+
+/* Custom subtle paper grain overlay */
+.paper-grain {
+  background-image: radial-gradient(rgba(43, 20, 22, 0.04) 1px, transparent 0);
+  background-size: 24px 24px;
+}
+
+/* Slow spin for circular seals */
+@keyframes spin-slow {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.animate-spin-slow {
+  animation: spin-slow 38s linear infinite;
+}
+
+@keyframes spin-slow-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-spin-slow-reverse {
+  animation: spin-slow-reverse 46s linear infinite;
+}
+
+/* Sunlit swaying leaf shadow */
+@keyframes leaf-sway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) rotate(0deg) scale(1);
+  }
+  50% {
+    transform: translate3d(14px, 8px, 0) rotate(2.5deg) scale(1.03);
+  }
+}
+
+.animate-leaf-sway {
+  animation: leaf-sway 9s ease-in-out infinite;
+}
+
+/* Hide scrollbars cleanly */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
