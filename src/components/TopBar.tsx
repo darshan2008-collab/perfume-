@@ -37,7 +37,7 @@ export const TopBar: React.FC = () => {
       {/* Center: House Brand Mark */}
       <button
         onClick={goHome}
-        className="pointer-events-auto group flex flex-col items-center text-center cursor-pointer"
+        className="pointer-events-auto group flex flex-col items-center text-center cursor-pointer px-4 py-1.5 rounded-full bg-[#eee4da]/85 backdrop-blur-md border border-[#2b1416]/15 shadow-sm"
         title={view === "product" ? "Return to Collection" : "TN47 Perfume"}
       >
         <svg

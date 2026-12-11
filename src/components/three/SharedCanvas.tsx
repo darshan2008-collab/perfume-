@@ -115,6 +115,13 @@ const TravelingHeroBottle: React.FC = () => {
       .sort((a, b) => b.priority - a.priority);
 
     if (visible.length === 0) {
+      // Smoothly exit upward when scrolled into Worn & Wanted / Footer CTA
+      const exitY = viewport.height * 0.85;
+      posRef.current.lerp(new THREE.Vector3(0, exitY, 0.2), Math.min(1, delta * 8));
+      g.position.copy(posRef.current);
+      if (posRef.current.y > viewport.height * 0.68) {
+        g.visible = false;
+      }
       return;
     }
 

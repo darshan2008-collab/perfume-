@@ -1697,6 +1697,12 @@ export const ProceduralBottle: React.FC<ProceduralBottleProps> = ({
           />
         </mesh>
 
+        {/* Clean Solid Steel Base Disc (prevents texture bleed on bottom face) */}
+        <mesh position={[0, bodyY - bodyH / 2 - 0.002, 0]} rotation={[Math.PI / 2, 0, 0]}>
+          <circleGeometry args={[r * 0.96, 48]} />
+          <meshStandardMaterial color="#8f141b" metalness={0.75} roughness={0.25} />
+        </mesh>
+
         {/* Rolled Steel Bottom Crimp Ring */}
         <mesh position={[0, bodyY - bodyH / 2, 0]} rotation={[Math.PI / 2, 0, 0]}>
           <torusGeometry args={[r * 0.96, 0.016, 14, 48]} />
